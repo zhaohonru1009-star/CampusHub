@@ -1,0 +1,8 @@
+{
+  "name": "campushub-web",
+  "private": true,
+  "type": "module",
+  "scripts": {"dev": "vite --host 0.0.0.0", "typecheck": "vue-tsc --noEmit", "build": "npm run typecheck && vite build", "test": "vitest run", "e2e": "playwright test"},
+  "dependencies": {"@fontsource-variable/inter":"^5.2.6","axios":"^1.10.0","echarts":"^5.6.0","element-plus":"^2.10.2","lucide-vue-next":"^0.525.0","pinia":"^3.0.3","vue":"^3.5.17","vue-router":"^4.5.1"},
+  "devDependencies": {"@playwright/test":"^1.53.1","@types/node":"^22.15.33","@vitejs/plugin-vue":"^5.2.4","typescript":"~5.8.3","vite":"^6.3.5","vitest":"^3.2.4","vue-tsc":"^2.2.10"}
+}

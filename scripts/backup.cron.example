@@ -1,0 +1,2 @@
+# 应用目录、运行账户及备份目的地由部署者配置。
+15 3 * * * cd /srv/CampusHub && ./scripts/backup.sh >> /srv/CampusHub/backups/cron.log 2>&1

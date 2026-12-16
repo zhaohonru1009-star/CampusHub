@@ -1,0 +1,7 @@
+api: healthy
+db: healthy
+migrate: exited 0
+web: healthy
+{"status":"ok","database":"postgresql","migration":"001_initial"}
+HTTP 200 /
+HTTP 200 /api/docs

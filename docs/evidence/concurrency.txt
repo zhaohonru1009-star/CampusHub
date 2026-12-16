@@ -1,0 +1,7 @@
+{"scenario": "1：100 人抢 10 个名额", "requests": 100, "elapsed_ms": 2428.6, "replies": {"waiting": 90, "enrolled": 10}}
+{"scenario": "2：同一学生重复提交 20 次", "requests": 20, "elapsed_ms": 363.59, "replies": {"本学期已选此课程": 19, "enrolled": 1}}
+{"scenario": "3：并发加选和退选", "requests": 25, "elapsed_ms": 793.26, "replies": {"dropped": 5, "waiting": 20}}
+{"scenario": "4：事务中分母为零", "elapsed_ms": 36.02, "sqlstate": "22012", "enrollment_rolled_back": true, "audit_rolled_back": true}
+{"scenario": "5a：同一学生并发选择时间冲突课程", "requests": 2, "elapsed_ms": 42.74, "replies": {"enrolled": 1, "该教学班与已选课程时间冲突": 1}}
+{"scenario": "5b：同一学生并发选择超学分课程", "requests": 2, "elapsed_ms": 42.13, "replies": {"选课后将超过学期学分上限": 1, "enrolled": 1}}
+全部并发断言通过。

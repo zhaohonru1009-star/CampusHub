@@ -1,0 +1,19 @@
+ tables
+--------
+     31
+(1 row)
+
+ departments | majors | classes | students | teachers | courses | offerings | semesters | rooms | enrollments | grades | waitlists
+-------------+--------+---------+----------+----------+---------+-----------+-----------+-------+-------------+--------+-----------
+           8 |     20 |      30 |      500 |       50 |     100 |       150 |         3 |    50 |        3000 |   2000 |         3
+(1 row)
+
+ over_capacity
+---------------
+             0
+(1 row)
+
+ student_conflicts
+-------------------
+                 0
+(1 row)

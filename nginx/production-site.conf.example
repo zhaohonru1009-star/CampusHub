@@ -1,0 +1,18 @@
+# 放入宿主机 Nginx，由系统证书服务提供域名证书。Compose BIND_HOST 设置为 127.0.0.1。
+server {
+    listen 80;
+    server_name courses.example.org;
+    return 301 https://$host$request_uri;
+}
+server {
+    listen 443 ssl;
+    server_name courses.example.org;
+    ssl_certificate /etc/letsencrypt/live/courses.example.org/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/courses.example.org/privkey.pem;
+    client_max_body_size 5m;
+    location / {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto https;
+    }
+}

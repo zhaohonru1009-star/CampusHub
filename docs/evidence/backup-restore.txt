@@ -1,0 +1,6 @@
+CREATE TABLE
+CREATE TABLE
+INSERT 0 2
+DELETE 2
+恢复到数据库 隔离恢复库。
+备份大小 2594 字节，备份前 2:bf1f037c3ae1515750cdae623a046aed，删除后 0 行，恢复后 2:bf1f037c3ae1515750cdae623a046aed
