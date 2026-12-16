@@ -1,0 +1,43 @@
+{
+  "project": "empathetic-youthfulness",
+  "environment": "production",
+  "gateway": "https://campushub-web-production-688d45a3.up.railway.app",
+  "domain": "campus.min1205.xyz",
+  "services": {
+    "campushub-api": {
+      "deployment": {
+        "dockerfilePath": "backend/Dockerfile",
+        "preDeployCommand": ["sh /app/railway/predeploy.sh"],
+        "startCommand": "sh /app/railway/start-api.sh",
+        "healthcheckPath": "/api/health",
+        "healthcheckTimeout": 180
+      },
+      "variables": {
+        "PORT": "8000",
+        "POSTGRES_HOST": "${{Postgres.PGHOST}}",
+        "POSTGRES_PORT": "${{Postgres.PGPORT}}",
+        "POSTGRES_DB": "${{Postgres.PGDATABASE}}",
+        "POSTGRES_USER": "campushub_app",
+        "MIGRATION_DATABASE_URL": "${{Postgres.DATABASE_URL}}",
+        "PGSSLMODE": "require",
+        "ENABLE_API_DOCS": "0",
+        "COOKIE_SECURE": "1",
+        "SEED_DEMO": "0",
+        "ALLOWED_HOSTS": "campus.min1205.xyz,healthcheck.railway.app,campushub-api.railway.internal,localhost,127.0.0.1,campushub-web-production-688d45a3.up.railway.app",
+        "RAILWAY_DOCKERFILE_PATH": "backend/Dockerfile"
+      }
+    },
+    "campushub-web": {
+      "deployment": {
+        "dockerfilePath": "railway/Web.Dockerfile",
+        "healthcheckPath": "/api/health",
+        "healthcheckTimeout": 180
+      },
+      "variables": {
+        "PORT": "8080",
+        "API_UPSTREAM": "${{campushub-api.RAILWAY_PRIVATE_DOMAIN}}:8000",
+        "RAILWAY_DOCKERFILE_PATH": "railway/Web.Dockerfile"
+      }
+    }
+  }
+}

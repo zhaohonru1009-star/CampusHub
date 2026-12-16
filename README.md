@@ -1,6 +1,6 @@
 # CampusHub · 高校课程与选课管理系统
 
-CampusHub 面向高校学生、教师和教务管理员。它将课程目录、教学班、排课、选课候补、成绩与校园通知集中到同一站点，业务数据由 PostgreSQL 16 持久保存。
+CampusHub 面向高校学生、教师和教务管理员。它将课程目录、教学班、排课、选课候补、成绩与校园通知集中到同一站点，业务数据由 PostgreSQL 持久保存。本地开发默认使用 PostgreSQL 16。
 
 ## 开始使用
 
@@ -26,6 +26,7 @@ docker compose up -d --build --wait
 - `./scripts/restore.sh backups/文件.dump campushub_restored` 恢复到一个新库。确认恢复结果后，再按部署文档切换。
 - Codespaces 共享由端口拥有者将 8080 可见性调整为 Public，网站仍需要 CampusHub 账号登录。[GitHub 端口转发文档](https://docs.github.com/en/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace)
 - 生产环境变量、管理员初始化、原生部署和云端迁移见 [部署与运行指南](docs/16_部署与运行指南.md)。
+- Railway 生产站点为 [campus.min1205.xyz](https://campus.min1205.xyz)。更新、启停与异地备份见 [Railway 维护手册](docs/20_Railway生产部署与启停.md)。
 
 ## 源码与课程设计
 
@@ -36,6 +37,7 @@ docker compose up -d --build --wait
 | `database/` | PostgreSQL DDL、视图、函数、触发器、索引、35 项 SQL 案例和性能数据脚本 |
 | `scripts/` | 启动、数据库验收、性能对比、备份和恢复 |
 | `nginx/` | 单入口代理与生产域名、HTTPS 示例 |
+| `railway/` | Railway 生产部署参数、Web 镜像和私网反向代理 |
 | `tests/` | 隔离数据库上的 Pytest 集成测试及并发测试 |
 | `docs/` | 中文课程设计文档、实测结果与截图 |
 

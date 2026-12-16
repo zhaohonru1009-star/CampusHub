@@ -4,11 +4,17 @@ from typing import Annotated
 
 from fastapi import Depends
 from sqlalchemy import create_engine, text
-from sqlalchemy.engine import Connection, URL
+from sqlalchemy.engine import Connection, URL, make_url
 
 
 def database_url():
-    return os.getenv('DATABASE_URL') or URL.create(
+    configured = os.getenv('DATABASE_URL')
+    if configured:
+        url = make_url(configured)
+        if url.drivername in {'postgres', 'postgresql'}:
+            url = url.set(drivername='postgresql+psycopg')
+        return url
+    return URL.create(
         'postgresql+psycopg', username=os.getenv('POSTGRES_USER', 'campushub'),
         password=os.getenv('POSTGRES_PASSWORD'), host=os.getenv('POSTGRES_HOST', 'db'),
         port=int(os.getenv('POSTGRES_PORT', '5432')), database=os.getenv('POSTGRES_DB', 'campushub'),
